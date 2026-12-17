@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nilesh Jain | Senior .NET Backend Engineer & Technical Lead</title>
+<meta name="claude:search" content="A dark, gold-accented personal portfolio website for a .NET technical lead. Visitors scroll through a hero with an animated C# code editor, featured project cards, a skills grid, a career timeline, an education section and a contact section. Resembles a developer portfolio or personal resume site.">
+<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
+<meta name="description" content="Nilesh Jain — Senior .NET Backend Engineer and Technical Lead with 14+ years building scalable backend systems, APIs and microservices on C#, ASP.NET Core, EF Core, SQL Server and Azure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808; --bg2:#0e0e0e; --card:#111111; --line:#1f1f1f; --line2:#2a2a2a;
+  --text:#f5f1e8; --muted:#9a958a; --dim:#5f5b53;
+  --gold:#c9a44c; --gold2:#e3c57a; --goldSoft:rgba(201,164,76,.12);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#000}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px;position:relative;z-index:1}
+.mono{font-family:var(--mono)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(8,8,8,.85);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand b{font-family:var(--serif);font-size:24px;font-weight:600;display:block;line-height:1}
+.brand small{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.links{display:flex;gap:38px;list-style:none}
+.links a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .2s;position:relative}
+.links a:hover,.links a.active{color:var(--text)}
+.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:13px 22px;border:1px solid var(--gold);color:var(--gold);transition:all .25s;font-weight:500;cursor:pointer;background:none}
+.btn:hover{background:var(--gold);color:#000}
+.btn.solid{background:var(--gold);color:#000}
+.btn.solid:hover{background:var(--gold2)}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:24px;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin-bottom:28px}
+.eyebrow::before{content:"";width:40px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,8vw,104px);line-height:.95;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold2)}
+.role{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 30px}
+.tagline{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.25;margin-bottom:20px}
+.tagline span{color:var(--muted);font-style:italic}
+.lead{color:var(--muted);max-width:520px;margin-bottom:36px}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+.stat-line{margin-top:44px;display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.stat-line b{font-family:var(--serif);font-size:40px;color:var(--gold);font-weight:500;letter-spacing:0}
+
+/* EDITOR */
+.stage{position:relative;padding:40px 10px}
+.editor{background:#0c0c0c;border:1px solid var(--line2);border-radius:10px;box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(201,164,76,.05);overflow:hidden;font-family:var(--mono);font-size:13px}
+.ed-top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%}
+.ed-top .file{margin-left:12px;color:var(--muted);font-size:12px}
+.live{margin-left:auto;font-size:10px;color:#6fcf8f;border:1px solid rgba(111,207,143,.35);padding:2px 8px;border-radius:20px;letter-spacing:.1em}
+.ed-body{padding:18px 0;min-height:300px}
+.ln{display:flex;white-space:pre;line-height:1.85}
+.ln i{font-style:normal;width:44px;text-align:right;padding-right:18px;color:var(--dim);flex-shrink:0}
+.ln.hl{background:rgba(201,164,76,.06);box-shadow:inset 2px 0 var(--gold)}
+.k{color:#c586c0}.t{color:#4ec9b0}.s{color:#ce9178}.p{color:#9cdcfe}.f{color:#dcdcaa}.n{color:#b5cea8}.c{color:#6a9955}
+.caret{display:inline-block;width:7px;height:15px;background:var(--gold);vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ed-foot{display:flex;justify-content:space-between;padding:8px 16px;border-top:1px solid var(--line);font-size:10.5px;color:var(--dim)}
+.chip{position:absolute;background:rgba(17,17,17,.92);backdrop-filter:blur(8px);border:1px solid var(--line2);border-radius:8px;padding:10px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -10px rgba(0,0,0,.7);animation:float 6s ease-in-out infinite}
+.chip .ic{width:32px;height:32px;border:1px solid rgba(201,164,76,.35);border-radius:6px;display:grid;place-items:center;color:var(--gold);font-size:14px}
+.chip small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.chip b{font-weight:500;font-size:13px}
+.c1{top:0;left:-20px}.c2{bottom:70px;right:-24px;animation-delay:-2s}.c3{bottom:0;left:10px;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* SECTIONS */
+section{padding:120px 0;position:relative}
+.sec-head{margin-bottom:64px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1.05}
+.sub{color:var(--muted);margin-top:16px;max-width:560px}
+
+/* PROJECTS */
+.proj{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-bottom:-1px;background:var(--bg2);transition:border-color .3s}
+.proj:hover{border-color:rgba(201,164,76,.35)}
+.proj:nth-child(even) .proj-info{order:2}
+.proj-info{padding:56px 52px}
+.num{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.2em;display:flex;gap:12px;align-items:center}
+.num::after{content:"";width:28px;height:1px;background:var(--line2);order:1}
+.num .pw{order:2;color:var(--muted);letter-spacing:.14em}
+.mw{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:10px;text-transform:uppercase}
+.proj h3{font-family:var(--serif);font-weight:500;font-size:36px;margin:14px 0 6px;line-height:1.1}
+.cat{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:22px}
+.proj p{color:var(--muted);font-size:15px;margin-bottom:22px}
+.feat{list-style:none;margin-bottom:26px}
+.feat li{font-size:14px;color:#c8c3b8;padding:5px 0 5px 20px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;background:var(--gold);border-radius:50%;opacity:.8}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-family:var(--mono);font-size:11px;color:var(--gold2);border:1px solid rgba(201,164,76,.25);background:var(--goldSoft);padding:4px 10px}
+.proj-art{position:relative;overflow:hidden;display:grid;place-items:center;min-height:360px;border-left:1px solid var(--line)}
+.proj:nth-child(even) .proj-art{border-left:0;border-right:1px solid var(--line)}
+.proj-art::before{content:"";position:absolute;inset:0;background:var(--g);opacity:.9}
+.proj-art::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px}
+.art-in{position:relative;z-index:1;text-align:center;padding:30px}
+.art-in .big{font-family:var(--serif);font-size:clamp(34px,4vw,52px);color:rgba(245,241,232,.22);line-height:1.05;transition:color .4s}
+.proj:hover .art-in .big{color:rgba(245,241,232,.5)}
+.art-in hr{width:50px;border:0;border-top:1px solid rgba(201,164,76,.5);margin:22px auto}
+.art-in .tag{background:rgba(0,0,0,.4)}
+
+/* MORE WORK */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:100px}
+.mcard{border:1px solid var(--line);background:var(--bg2);padding:34px 30px;transition:transform .3s,border-color .3s}
+.mcard:hover{transform:translateY(-6px);border-color:rgba(201,164,76,.35)}
+.mcard h4{font-family:var(--serif);font-size:26px;font-weight:500;margin-bottom:4px;line-height:1.15}
+.mcard .cat{margin-bottom:16px}
+.mcard p{color:var(--muted);font-size:14px;margin-bottom:20px}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.sk{background:var(--bg);padding:38px 34px;transition:background .3s}
+.sk:hover{background:var(--bg2)}
+.sk h5{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:22px;display:flex;justify-content:space-between}
+.sk h5 span{color:var(--dim)}
+.sk ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{font-size:13.5px;border:1px solid var(--line2);padding:6px 12px;color:#d6d1c6;transition:all .2s}
+.sk li:hover{border-color:var(--gold);color:var(--gold2)}
+
+/* EXPERIENCE */
+.exp-grid{display:grid;grid-template-columns:280px 1fr;gap:70px}
+.years{position:sticky;top:120px;align-self:start;border:1px solid var(--line);padding:40px 34px;background:var(--bg2)}
+.years small{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.years b{display:block;font-family:var(--serif);font-size:110px;line-height:1;color:var(--gold);font-weight:400;margin:10px 0}
+.years p{color:var(--muted);font-size:14px}
+.timeline{border-left:1px solid var(--line2);padding-left:44px}
+.job{position:relative;padding-bottom:56px}
+.job::before{content:"";position:absolute;left:-50px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);box-shadow:0 0 0 4px var(--bg)}
+.job:first-child::before{background:var(--gold)}
+.when{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.job h3{font-family:var(--serif);font-size:32px;font-weight:500;margin:8px 0 2px;line-height:1.15}
+.job h3 span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim);margin-left:12px;vertical-align:middle}
+.job .title{color:#d6d1c6;font-size:15px;margin-bottom:16px}
+.job ul{list-style:none}
+.job li{color:var(--muted);font-size:14.5px;padding:5px 0 5px 22px;position:relative}
+.job li::before{content:"→";position:absolute;left:0;color:var(--gold);font-size:12px;top:7px}
+
+/* EDUCATION */
+.edu{display:grid;grid-template-columns:160px 1fr;gap:34px;align-items:center;border:1px solid var(--line);background:var(--bg2);padding:34px 38px}
+.edu-yr{font-family:var(--serif);font-size:64px;color:var(--gold);line-height:1}
+.edu h3{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.15;margin-bottom:6px}
+.edu p{color:var(--muted)}
+@media (max-width:760px){.edu{grid-template-columns:1fr;gap:10px;padding:28px 24px}}
+
+/* CONTACT */
+.contact{text-align:center;border-top:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(201,164,76,.08),transparent 60%)}
+.contact h2{font-size:clamp(44px,6vw,80px);max-width:900px;margin:0 auto}
+.contact h2 em{color:var(--gold2)}
+.contact .sub{margin:22px auto 44px}
+.c-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:60px}
+.c-link{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);padding:14px 22px;font-size:14px;transition:all .25s}
+.c-link:hover{border-color:var(--gold);color:var(--gold2)}
+.resume-box{display:inline-flex;align-items:center;gap:28px;border:1px solid var(--line2);padding:22px 28px;background:var(--bg2)}
+.resume-box small{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--muted);display:block;text-align:left}
+.resume-box b{font-family:var(--serif);font-size:22px;font-weight:500}
+footer{border-top:1px solid var(--line);padding:30px 0;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.1em}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero-grid,.exp-grid{grid-template-columns:1fr}
+  .stage{margin-top:30px}
+  .proj{grid-template-columns:1fr}
+  .proj:nth-child(even) .proj-info{order:0}
+  .proj-art{min-height:220px;border-left:0!important;border-right:0!important;border-top:1px solid var(--line)}
+  .more,.skills{grid-template-columns:1fr 1fr}
+  .years{position:static}
+}
+@media (max-width:760px){
+  .wrap{padding:0 22px}
+  .links,.nav-cta{display:none}
+  .burger{display:block}
+  .links.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:rgba(8,8,8,.97);padding:26px 22px;gap:22px;border-bottom:1px solid var(--line)}
+  .more,.skills{grid-template-columns:1fr}
+  .proj-info{padding:38px 26px}
+  .chip{display:none}
+  .editor{font-size:11px}
+  section{padding:90px 0}
+  .resume-box{flex-direction:column;gap:16px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="brand"><b data-f="name"></b><small>Technical Lead</small></a>
+    <ul class="links" id="links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn nav-cta" data-href="resume" target="_blank">↓ Download Resume</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow rv">.NET / Cloud / Enterprise Architecture</div>
+      <h1 class="rv" data-f="nameHtml"></h1>
+      <div class="role rv">Senior .NET Backend Engineer · Technical Lead</div>
+      <div class="tagline rv">Architecting Enterprise Platforms.<br><span>Modernizing what already runs the business.</span></div>
+      <p class="lead rv">14+ years designing scalable backend systems, RESTful APIs and microservices in C#, ASP.NET Core and EF Core on SQL Server — including backend architecture for the cloud migration of 500+ applications — while leading, mentoring and coordinating offshore delivery teams.</p>
+      <div class="cta rv">
+        <a href="#projects" class="btn solid">Explore My Work →</a>
+        <a class="btn" data-href="resume" target="_blank">↓ Download Resume</a>
+      </div>
+      <div class="stat-line rv"><b>14+</b> Years building<br>enterprise software</div>
+    </div>
+
+    <div class="stage rv">
+      <div class="chip c1"><div class="ic">☁</div><div><small>Cloud</small><b>Azure &amp; AWS</b></div></div>
+      <div class="editor">
+        <div class="ed-top">
+          <span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
+          <span class="file">⟨/⟩ SolutionArchitect.cs</span><span class="live">● LIVE</span>
+        </div>
+        <div class="ed-body" id="code"></div>
+        <div class="ed-foot"><span>⎇ main &nbsp; ⚡ Build succeeded</span><span>UTF-8 • C# 12</span></div>
+      </div>
+      <div class="chip c2"><div class="ic">◈</div><div><small>Architecture</small><b>Microservices</b></div></div>
+      <div class="chip c3"><div class="ic">✦</div><div><small>Leadership</small><b>Team Lead &amp; Mentor</b></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Selected Work</div>
+      <h2>Featured Projects</h2>
+      <p class="sub">Platforms, migrations and products I've designed, led and shipped.</p>
+    </div>
+    <div id="projList"></div>
+
+    <div class="sec-head rv" style="margin:100px 0 0">
+      <div class="kicker">More Work</div>
+      <h2>More Things I've Built</h2>
+    </div>
+    <div class="more" id="moreList" style="margin-top:50px"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="expertise" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Technical Skills</div>
+      <h2>Technology Is My Craft</h2>
+      <p class="sub">A practical engineering toolkit built across 14+ years of enterprise delivery.</p>
+    </div>
+    <div class="skills rv" id="skillList"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Career History</div>
+      <h2>Experience That Compounds</h2>
+    </div>
+    <div class="exp-grid">
+      <div class="years rv">
+        <small>Years of Experience</small>
+        <b>14+</b>
+        <p>Backend architecture, cloud migration and team leadership across finance, healthcare, field service and document management.</p>
+      </div>
+      <div class="timeline" id="jobList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:40px">
+      <div class="kicker">Academic Background</div>
+      <h2>Academic Foundation</h2>
+    </div>
+    <div class="edu rv">
+      <div class="edu-yr">2009</div>
+      <div><h3>Bachelor of Engineering — Computer Science</h3><p>Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="kicker rv" style="justify-content:center">Let's Connect</div>
+    <h2 class="rv">Let's Build Something <em>Meaningful</em></h2>
+    <p class="sub rv">Looking for a Tech Lead, Solution Architect or Senior .NET backend engineer — or have a modernisation challenge? Let's talk.</p>
+    <div class="c-links rv">
+      <a class="c-link" data-href="emailLink">✉ <span data-f="email"></span></a>
+      <a class="c-link" data-href="linkedin" target="_blank">in &nbsp;LinkedIn Profile</a>
+      <a class="c-link" data-href="github" target="_blank">⌥ &nbsp;GitHub</a>
+      <span class="c-link">⌖ &nbsp;<span data-f="location"></span></span>
+    </div>
+    <div class="resume-box rv">
+      <div><small>RESUME AVAILABLE</small><b>Download my resume</b></div>
+      <a class="btn solid" data-href="resume" target="_blank">↓ Download</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> <span data-f="name"></span>. All rights reserved.</span><span>Built with HTML · CSS · JS</span></div></footer>
+
+<script>
+/* =====================================================================
+   EDIT YOUR DETAILS HERE — everything on the page is rendered from this
+   ===================================================================== */
+const PROFILE = {
+  name: "Nilesh Jain",
+  email: "nileshjain311@gmail.com",
+  linkedin: "https://www.linkedin.com/in/nileshjain311/",
+  github: "https://github.com/nileshjain311",
+  resume: "resume.pdf",                 // put resume.pdf next to index.html
+  location: "Indore, India"
+};
+
+const PROJECTS = [
+  { title:"Field-Service CRM Platform", when:"Jul 2026 – Present", cat:"Freelance Technical Lead / Product Owner",
+    client:"Salesforce → Custom CRM",
+    desc:"Leading the team that is rebuilding a field-service business's Salesforce-based operations as a custom CRM — admin portal, customer booking engine and field-agent mobile app, with the web apps in Next.js.",
+    feats:["Salesforce gap analysis turned into Jira tickets with agreed acceptance criteria","Staging validation against Salesforce production data","AI-powered end-to-end tests with Momentic.ai","Client demos, UAT and parallel testing"],
+    tags:["Next.js","Salesforce Migration","Jira","Momentic.ai"], g:"linear-gradient(135deg,#0d1d12,#070e09)" },
+  { title:"Enterprise Content Migration", when:"Mar 2025 – Mar 2026", cat:"Migration Lead & L3 Support · Infosys",
+    client:"Solvay / Syensqo",
+    desc:"Led the migration of on-premise document management systems to OpenText Extended ECM in line with ITSM processes, including separating Syensqo's content from Solvay's SAP landscape, and provided L3 production support.",
+    feats:["On-premise DMS → OpenText xECM","SAP-to-xECM data separation after the demerger","ITSM-aligned delivery","L3 support: incident triage, hotfixes, releases"],
+    tags:["OpenText xECM","SAP","ITSM","L3 Support"], g:"linear-gradient(135deg,#1d1608,#0e0b05)" },
+  { title:"GFS Cloud Migration", when:"Nov 2024 – Mar 2025", cat:"Backend Architecture & Delivery Lead · Infosys",
+    client:"Financial Services Client · Australia & Canada",
+    desc:"Led backend architecture and delivery of an on-premise-to-cloud migration on .NET 5, moving the platform to microservices through a strangler-fig approach with TDD, with APIs secured to OAuth 2.0, OpenID Connect and OWASP guidelines.",
+    feats:["Strangler-fig move to microservices","Test-driven development","OAuth 2.0 / OpenID Connect API security","Azure DevOps & Jenkins CI/CD"],
+    tags:[".NET 5","ASP.NET MVC","WCF","Web API","OAuth 2.0"], g:"linear-gradient(135deg,#0b1a2e,#061018)" },
+  { title:"CAP Correspondence Portal", when:"Mar 2022 – Nov 2024", cat:"Modernisation Lead · Infosys",
+    client:"Healthcare Accreditation Client",
+    desc:"Modernised a legacy desktop CMS in a healthcare compliance system into an Angular application on RESTful .NET services, with a full EF Core audit trail, deployed on AWS with Jenkins CI/CD. Mentored the engineers on the modernisation.",
+    feats:["Desktop CMS → Angular + REST","EF Core audit trail for compliance","AWS deployment with Jenkins CI/CD","SQL Server query & index tuning"],
+    tags:["Angular",".NET","EF Core","AWS","Jenkins"], g:"linear-gradient(135deg,#1e0d14,#0e0709)" },
+  { title:"Connect2Field", when:"Aug 2011 – Oct 2020", cat:"Backend Architecture Owner · Aplite",
+    client:"Field Service Management",
+    desc:"Owned the backend architecture of a field service management platform: built the FieldWorker mobile backend and led the Admin Portal for jobs, quotations, accounting and purchasing, with APIs consumed by AngularJS/Angular and ExtJS front ends.",
+    feats:["FieldWorker mobile backend (C#, WCF, ASP.NET)","Admin Portal: jobs, quotations, accounting, purchasing","Xero, QuickBooks & Stripe integrations","Azure Functions, Azure SQL & Application Insights"],
+    tags:["C#","WCF","ASP.NET","Azure Functions","Stripe"], g:"linear-gradient(135deg,#16102a,#0a0714)" }
+];
+
+const MORE = [
+  { title:"Live Advisor Booking Platform", when:"Dec 2020 – Feb 2022", cat:"Backend Services · Intelli Mantra",
+    desc:"Backend services for a live production platform handling advisor profiles, bookings and real-time call orchestration, with media storage on AWS S3.",
+    tags:["ASP.NET","C#","VB.NET","SQL Server","AWS S3"] },
+  { title:"Pathology Lab Management", when:"Aug 2011 – Nov 2011", cat:"Full-Stack · Aplite",
+    desc:"Lab management application with serial-port integration to read results directly from analyzer devices.",
+    tags:["C#","Serial Port","SQL Server"] },
+  { title:"Interview Prep Agent", cat:"AI · Learning Project",
+    desc:"An AI agent on .NET 8 and Semantic Kernel that runs mock technical interviews and evaluates answers.",
+    tags:[".NET 8","Semantic Kernel","C#"] }
+];
+
+const SKILLS = [
+  { h:"Backend", items:["C#","ASP.NET Core Web API",".NET 5 / .NET Framework","ASP.NET MVC","WCF","EF Core","LINQ"] },
+  { h:"Frontend", items:["Angular","TypeScript","JavaScript (ES6+)","AngularJS","HTML5 / CSS3","jQuery"] },
+  { h:"Cloud", items:["Azure App Service","Azure Functions","Service Bus","Azure SQL","Key Vault","Application Insights","AWS Lambda / S3 / EC2"] },
+  { h:"DevOps & Security", items:["Git","Azure DevOps","Jenkins","OAuth 2.0","OpenID Connect","OWASP"] },
+  { h:"Data & Practices", items:["SQL Server Tuning","Microservices","Strangler-Fig Migration","SOLID","Design Patterns","TDD","Agile / Scrum"] },
+  { h:"Leadership & AI", items:["Code Review & Standards","Mentoring","Delivery Planning","Recruitment","Offshore Coordination","Claude","GitHub Copilot"] }
+];
+
+const JOBS = [
+  { when:"Jul 2026 – Present", co:"Freelance", loc:"Remote",
+    title:"Technical Lead / Product Owner · Field-Service CRM",
+    pts:["Lead the team rebuilding a field-service business's Salesforce operations as a custom CRM: admin portal, booking engine and field-agent app.",
+         "Run stand-ups, prioritise and assign Jira tickets, and unblock the team with debugging and root-cause analysis.",
+         "Turn Salesforce-vs-new-system gaps into Jira tickets, validate fixes on staging and set up AI-powered E2E tests with Momentic.ai.",
+         "Demo features to the client and coordinate UAT and parallel testing."] },
+  { when:"Feb 2022 – Mar 2026", co:"Infosys Limited", loc:"Indore",
+    title:"Senior Consultant / Technical Lead",
+    pts:["CAP Correspondence Portal: modernised a legacy desktop CMS into Angular on RESTful .NET services with an EF Core audit trail, on AWS with Jenkins CI/CD.",
+         "GFS cloud migration: led backend architecture on .NET 5, moving to microservices via strangler-fig with TDD and OAuth 2.0 / OpenID Connect security.",
+         "Solvay / Syensqo: led the migration of on-premise document management to OpenText xECM and provided L3 production support.",
+         "Set up CI/CD in Azure DevOps and Jenkins, mentored engineers, established architecture reviews and took part in .NET team recruitment."] },
+  { when:"Dec 2020 – Feb 2022", co:"Intelli Mantra Infoweb", loc:"Indore",
+    title:"Senior .NET Developer / Tech Lead",
+    pts:["Built and maintained backend services for a live advisor platform: profiles, bookings and real-time call orchestration.",
+         "Designed RESTful backend components in C#, VB.NET and ASP.NET MVC on SQL Server, with media storage on AWS S3.",
+         "Delivered in Agile sprints with TDD and tuned SQL Server queries and indexes."] },
+  { when:"Aug 2011 – Oct 2020", co:"Aplite Info Solution", loc:"Indore",
+    title:".NET Team Lead / Senior .NET Developer",
+    pts:["Owned the backend architecture of Connect2Field, a field service management platform: FieldWorker mobile backend and Admin Portal.",
+         "Designed RESTful and WCF APIs for AngularJS/Angular and ExtJS front ends; integrated Xero, QuickBooks and Stripe.",
+         "Used Azure Functions for event-driven processing on Azure SQL and Azure Web Apps, monitored with Application Insights.",
+         "Built a pathology lab management application and mentored junior developers in .NET fundamentals and code reviews."] }
+];
+
+/* ======================= RENDERING (no edits needed) ======================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const parts = PROFILE.name.trim().split(/\s+/);
+const F = { ...PROFILE, emailLink:"mailto:"+PROFILE.email,
+  nameHtml: parts.length>1 ? esc(parts[0])+"<br><em>"+esc(parts.slice(1).join(" "))+"</em>" : esc(parts[0])+"<em>.</em>" };
+document.querySelectorAll("[data-f]").forEach(e=>{ const k=e.dataset.f; k==="nameHtml"?e.innerHTML=F[k]:e.textContent=F[k]; });
+document.querySelectorAll("[data-href]").forEach(e=>e.href=F[e.dataset.href]);
+$("#yr").textContent=new Date().getFullYear();
+const tags = t => `<div class="tags">${t.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`;
+
+$("#projList").innerHTML = PROJECTS.map((p,i)=>`
+ <article class="proj rv">
+  <div class="proj-info">
+   <div class="num">${String(i+1).padStart(2,"0")}${p.when?`<span class="pw">${esc(p.when)}</span>`:""}</div>
+   <h3>${esc(p.title)}</h3><div class="cat">${esc(p.cat)}</div>
+   <p>${esc(p.desc)}</p>
+   <ul class="feat">${p.feats.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+   ${tags(p.tags)}
+  </div>
+  <div class="proj-art" style="--g:${p.g}"><div class="art-in"><div class="big">${esc(p.client)}</div><hr><span class="tag">${esc(p.tags[0])}</span></div></div>
+ </article>`).join("");
+
+$("#moreList").innerHTML = MORE.map(m=>`
+ <div class="mcard rv">${m.when?`<div class="mw">${esc(m.when)}</div>`:""}<h4>${esc(m.title)}</h4><div class="cat">${esc(m.cat)}</div><p>${esc(m.desc)}</p>${tags(m.tags)}</div>`).join("");
+
+$("#skillList").innerHTML = SKILLS.map((s,i)=>`
+ <div class="sk"><h5>${esc(s.h)}<span>0${i+1}</span></h5><ul>${s.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+
+$("#jobList").innerHTML = JOBS.map(j=>`
+ <div class="job rv"><div class="when">${esc(j.when)}</div>
+  <h3>${esc(j.co)}${j.loc?`<span>${esc(j.loc.toUpperCase())}</span>`:""}</h3>
+  <div class="title">${esc(j.title)}</div>
+  <ul>${j.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+
+/* Typing code editor */
+const CODE = [
+ [["k","public sealed class "],["t","SolutionArchitect"]],
+ [["","{"]],
+ [["k","  public string "],["p","Focus"],["","  => "],["s","\"Enterprise .NET & Cloud\""],["",";"]],
+ [["k","  public string"],["","[] "],["p","Stack"],["","  => ["],["s","\"C#\""],["",", "],["s","\"ASP.NET Core\""],["",", "],["s","\"Angular\""],["","];"]],
+ [["k","  public string "],["p","Cloud"],["","  => "],["s","\"Azure | AWS\""],["",";"]],
+ [["k","  public int    "],["p","Years"],["","  => "],["n","14"],["",";"]],
+ [["",""]],
+ [["k","  public async "],["t","Task"],["","<"],["t","Result"],["","> "],["f","DeliverAsync"],["","()"]],
+ [["","    => "],["k","await "],["f","Modernize"],["","(legacy, pattern: "],["s","\"strangler-fig\""],["",");"]],
+ [["","}"]]
+];
+const box=$("#code"); let li=0;
+function typeLine(){
+  if(li>=CODE.length){ box.lastChild.insertAdjacentHTML("beforeend",'<span class="caret"></span>'); return; }
+  const row=document.createElement("div"); row.className="ln"+(li===7||li===8?" hl":"");
+  row.innerHTML=`<i>${String(li+1).padStart(2,"0")}</i><span></span>`; box.appendChild(row);
+  const tgt=row.lastChild; const segs=CODE[li]; let si=0, ci=0, cur=null;
+  (function step(){
+    if(si>=segs.length){ li++; setTimeout(typeLine,90); return; }
+    if(!cur){ cur=document.createElement("span"); if(segs[si][0]) cur.className=segs[si][0]; tgt.appendChild(cur); }
+    const txt=segs[si][1];
+    if(ci<txt.length){ cur.textContent+=txt[ci++]; setTimeout(step,14); }
+    else { si++; ci=0; cur=null; step(); }
+  })();
+}
+setTimeout(typeLine,600);
+
+/* Nav, reveal, active link */
+const nav=$("#nav");
+addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>30),{passive:true});
+$("#burger").onclick=()=>$("#links").classList.toggle("open");
+document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll(".rv").forEach((el,i)=>{ el.style.transitionDelay=(el.closest(".hero")? i*0.08 : 0)+"s"; io.observe(el); });
+const secs=[...document.querySelectorAll("header[id],section[id]")];
+const so=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){
+  document.querySelectorAll("#links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id)); }}),{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>so.observe(s));
+</script>
+</body>
+</html>
